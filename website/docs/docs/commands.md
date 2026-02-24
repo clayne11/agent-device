@@ -181,6 +181,20 @@ agent-device apps --platform android --all
 - iOS `appstate` is session-scoped and reports the app tracked by the active session on the target device.
 - `apps` includes default/system apps by default (use `--user-installed` to filter).
 
+## Performance metrics
+
+```bash
+agent-device perf --json
+agent-device metrics --json
+```
+
+- `perf` (alias: `metrics`) returns a session-scoped metrics JSON blob.
+- Current metric: `startup` from `open-command-roundtrip` sampling.
+- Sampling method: elapsed wall-clock time around each `open` command dispatch for the active session app target.
+- Unit: milliseconds (`ms`).
+- Platform support for current startup sampling: iOS simulator, iOS physical device, Android emulator/device.
+- `fps`, `memory`, and `cpu` are surfaced as unavailable placeholders in this release.
+
 ## Media and logs
 
 ```bash

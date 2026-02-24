@@ -419,6 +419,11 @@ const COMMAND_SCHEMAS: Record<string, CommandSchema> = {
     allowedFlags: [],
     skipCapabilityCheck: true,
   },
+  perf: {
+    description: 'Show session performance metrics (startup timing)',
+    positionalArgs: [],
+    allowedFlags: [],
+  },
   back: {
     description: 'Navigate back (where supported)',
     positionalArgs: [],
