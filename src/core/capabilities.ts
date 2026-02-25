@@ -37,6 +37,7 @@ const COMMAND_CAPABILITY_MATRIX: Record<string, CommandCapability> = {
   push: { ios: { simulator: true }, android: { emulator: true, device: true, unknown: true } },
   record: { ios: { simulator: true, device: true }, android: { emulator: true, device: true, unknown: true } },
   screenshot: { ios: { simulator: true, device: true }, android: { emulator: true, device: true, unknown: true } },
+  'trigger-screenshot': { ios: { simulator: true } },
   scroll: { ios: { simulator: true, device: true }, android: { emulator: true, device: true, unknown: true } },
   scrollintoview: { ios: { simulator: true, device: true }, android: { emulator: true, device: true, unknown: true } },
   swipe: { ios: { simulator: true, device: true }, android: { emulator: true, device: true, unknown: true } },

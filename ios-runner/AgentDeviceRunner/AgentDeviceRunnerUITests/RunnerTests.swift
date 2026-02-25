@@ -819,6 +819,9 @@ final class RunnerTests: XCTestCase {
       }
       pinch(app: activeApp, scale: scale, x: command.x, y: command.y)
       return Response(ok: true, data: DataPayload(message: "pinched"))
+    case .triggerScreenshot:
+      NotificationCenter.default.post(name: UIApplication.userDidTakeScreenshotNotification, object: nil)
+      return Response(ok: true, data: DataPayload(message: "screenshot notification triggered"))
     }
   }
 
@@ -1748,6 +1751,7 @@ enum CommandType: String, Codable {
   case pinch
   case recordStart
   case recordStop
+  case triggerScreenshot
   case shutdown
 }
 

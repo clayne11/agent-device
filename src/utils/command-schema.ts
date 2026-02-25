@@ -530,6 +530,11 @@ const COMMAND_SCHEMAS: Record<string, CommandSchema> = {
     positionalArgs: ['path?'],
     allowedFlags: ['out'],
   },
+  'trigger-screenshot': {
+    description: 'Simulate user screenshot (fires userDidTakeScreenshotNotification, iOS simulator only)',
+    positionalArgs: [],
+    allowedFlags: [],
+  },
   record: {
     usageOverride: 'record start [path] [--fps <n>] | record stop',
     description: 'Start/stop screen recording',

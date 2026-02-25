@@ -362,6 +362,22 @@ export async function dispatchCommand(
       await interactor.screenshot(screenshotPath);
       return { path: screenshotPath };
     }
+    case 'trigger-screenshot': {
+      if (device.platform !== 'ios') {
+        throw new AppError('UNSUPPORTED_PLATFORM', 'trigger-screenshot is only supported on iOS simulators');
+      }
+      await runIosRunnerCommand(
+        device,
+        { command: 'triggerScreenshot', appBundleId: context?.appBundleId },
+        {
+          verbose: context?.verbose,
+          logPath: context?.logPath,
+          traceLogPath: context?.traceLogPath,
+          requestId: context?.requestId,
+        },
+      );
+      return { action: 'trigger-screenshot' };
+    }
     case 'back': {
       if (device.platform === 'ios') {
         await runIosRunnerCommand(
